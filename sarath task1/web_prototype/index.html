@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupportIQ — Customer Support Ticket Intelligence Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">SQ</div>
+        <div>
+          <h1>SupportIQ Prototype</h1>
+          <p class="subtitle">Customer Support Ticket Analytics, ML Prediction & Decision Engine</p>
+        </div>
+      </div>
+      <div class="header-meta" id="header-meta">
+        <span class="pill pill-accent">Dataset: 1,500 Tickets</span>
+        <span class="pill">4 Customer Segments</span>
+      </div>
+    </header>
+
+    <nav class="tab-nav" role="tablist" aria-label="Prototype views">
+      <button class="tab-btn active" data-tab="flowchart" role="tab" aria-selected="true">1. Flowchart Explorer (A–K)</button>
+      <button class="tab-btn" data-tab="analytics" role="tab" aria-selected="false">2. Data &amp; Metrics (F)</button>
+      <button class="tab-btn" data-tab="predictor" role="tab" aria-selected="false">3. Live ML Predictor (H &amp; I)</button>
+      <button class="tab-btn" data-tab="segments" role="tab" aria-selected="false">4. Customer Segments (J)</button>
+      <button class="tab-btn" data-tab="decisions" role="tab" aria-selected="false">5. Support Decisions (K)</button>
+    </nav>
+
+    <section class="kpi-strip" id="kpi-strip"></section>
+
+    <main class="content">
+      <!-- TAB 1: Interactive Flowchart Explorer -->
+      <section class="tab-panel active" id="panel-flowchart">
+        <div class="grid-two-wide">
+          <div class="card">
+            <div class="card-header">
+              <h2>Interactive Pipeline Architecture</h2>
+              <span class="muted">Click any node to inspect fields &amp; live metrics</span>
+            </div>
+            <div class="flow-diagram" id="flow-diagram">
+              <div class="flow-tier">
+                <button class="flow-node node-primary active" data-node="A">A. Customer Support Ticket Dataset</button>
+              </div>
+              <div class="flow-connector">↓</div>
+              <div class="flow-tier flow-4">
+                <button class="flow-node" data-node="B">
+                  <strong>B. Customer &amp; Product</strong>
+                  <span>B1: Name, Email, Age, Gender</span>
+                  <span>B2: Product &amp; Purchase Date</span>
+                </button>
+                <button class="flow-node" data-node="C">
+                  <strong>C. Ticket Information</strong>
+                  <span>C1–C2: ID, Type, Subject, Desc</span>
+                  <span>C3–C4: Channel, Priority, Status</span>
+                </button>
+                <button class="flow-node" data-node="D">
+                  <strong>D. Support Outcome</strong>
+                  <span>D1: Resolution</span>
+                  <span>D2–D3: FRT &amp; Time to Resolve</span>
+                </button>
+                <button class="flow-node" data-node="E">
+                  <strong>E. Service Experience</strong>
+                  <span>E1: Customer Satisfaction Rating</span>
+                </button>
+              </div>
+              <div class="flow-connector">↓</div>
+              <div class="flow-tier">
+                <button class="flow-node node-stage" data-node="F">F. Prepare and Analyze Data (Cleaning, Dates, Text Urgency)</button>
+              </div>
+              <div class="flow-connector">↓</div>
+              <div class="flow-tier">
+                <button class="flow-node node-diamond" data-node="G">G. Analysis Goal</button>
+              </div>
+              <div class="flow-connector">↓</div>
+              <div class="flow-tier flow-3">
+                <button class="flow-node node-goal" data-node="H">
+                  <strong>H. Predict CSAT</strong>
+                  <span>H1: Estimate satisfaction (1–5)</span>
+                </button>
+                <button class="flow-node node-goal" data-node="I">
+                  <strong>I. Predict Resolution Time</strong>
+                  <span>I1: Estimate hours to resolve</span>
+                </button>
+                <button class="flow-node node-goal" data-node="J">
+                  <strong>J. Segment Customers</strong>
+                  <span>J1: Group by patterns &amp; CSAT</span>
+                </button>
+              </div>
+              <div class="flow-connector">↓</div>
+              <div class="flow-tier">
+                <button class="flow-node node-outcome" data-node="K">K. Improve Support Decisions (Risk Triage, SLA Routing &amp; Retention)</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card inspector-card" id="node-inspector"></aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: Data & Analytics -->
+      <section class="tab-panel" id="panel-analytics">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-header">
+              <h2>CSAT Rating Distribution (E1)</h2>
+              <span class="muted">1–5 Star Breakdown</span>
+            </div>
+            <div id="chart-csat-dist" class="bar-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Channel Response &amp; Satisfaction (C3 vs D2 &amp; E1)</h2>
+              <span class="muted">Avg First Response Time vs CSAT</span>
+            </div>
+            <div id="chart-channel" class="bar-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Resolution Time by Ticket Type (C1 vs D3)</h2>
+              <span class="muted">Average hours to resolve</span>
+            </div>
+            <div id="chart-type" class="bar-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Product Experience Comparison (B2 vs E1)</h2>
+              <span class="muted">Average CSAT &amp; ticket volume</span>
+            </div>
+            <div id="chart-product" class="bar-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Live ML Predictor -->
+      <section class="tab-panel" id="panel-predictor">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-header">
+              <h2>Interactive Ticket Simulator (H1 &amp; I1)</h2>
+              <span class="muted">Adjust ticket parameters to estimate resolution &amp; CSAT</span>
+            </div>
+            <form id="sim-form" class="sim-form">
+              <div class="form-grid">
+                <label>
+                  Product Purchased (B2)
+                  <select id="sim-product"></select>
+                </label>
+                <label>
+                  Ticket Type (C1)
+                  <select id="sim-type"></select>
+                </label>
+                <label>
+                  Channel (C3)
+                  <select id="sim-channel"></select>
+                </label>
+                <label>
+                  Priority (C3)
+                  <select id="sim-priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High" selected>High</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="range-label">
+                First Response Time (D2): <strong id="sim-frt-val">2.5 h</strong>
+                <input type="range" id="sim-frt" min="0.2" max="16" step="0.2" value="2.5" />
+              </label>
+
+              <label>
+                Subject &amp; Description (C2)
+                <textarea id="sim-text" rows="3">Sync failure blocking client deadline across multiple users.</textarea>
+              </label>
+            </form>
+
+            <div class="sim-results" id="sim-results"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Trained Model Benchmarks &amp; Feature Drivers</h2>
+              <span class="muted">From scikit-learn RandomForest evaluation</span>
+            </div>
+            <div class="model-metrics-grid" id="model-metrics-grid"></div>
+            <h3 class="subhead">Top CSAT Feature Importances (H)</h3>
+            <div id="chart-csat-imp" class="bar-chart compact"></div>
+            <h3 class="subhead">Top Resolution Time Feature Importances (I)</h3>
+            <div id="chart-res-imp" class="bar-chart compact"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Customer Segmentation -->
+      <section class="tab-panel" id="panel-segments">
+        <div class="card mb-16">
+          <div class="card-header">
+            <h2>Customer Segments (Step J — K-Means Clustering)</h2>
+            <span class="pill" id="seg-silhouette">Silhouette: --</span>
+          </div>
+          <div class="segment-cards" id="segment-cards"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Segment Trade-off Map: Resolution Time vs Satisfaction</h2>
+            <span class="muted">Bubble size reflects customer count per cluster</span>
+          </div>
+          <div id="segment-scatter-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Support Decisions -->
+      <section class="tab-panel" id="panel-decisions">
+        <div class="decision-grid" id="decision-cards"></div>
+
+        <div class="card mt-16">
+          <div class="card-header">
+            <h2>Open &amp; Pending Ticket Risk Triage Queue (Step K)</h2>
+            <div class="filter-group">
+              <label for="risk-filter" class="sr-only">Filter by risk</label>
+              <select id="risk-filter">
+                <option value="ALL">All Risk Levels</option>
+                <option value="High Risk">High Risk Only</option>
+                <option value="Medium Risk">Medium Risk Only</option>
+                <option value="On Track">On Track</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Type</th>
+                  <th>Channel</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Est. Resolve</th>
+                  <th>Est. CSAT</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody id="risk-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data_bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
